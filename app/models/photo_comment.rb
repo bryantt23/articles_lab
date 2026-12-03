@@ -1,0 +1,4 @@
+class PhotoComment < ApplicationRecord
+  belongs_to :photo
+  validates :body, presence: true
+end
