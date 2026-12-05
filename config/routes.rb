@@ -13,7 +13,7 @@ Rails.application.routes.draw do
     resources :comments, only: [:create]
   end
 
-  resources :photos do
+  resources :photos, only: [:show] do
     resources :photo_comments, only: [:create]
   end
 
