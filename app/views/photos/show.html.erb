@@ -1,1 +1,31 @@
 <h1><%= @photo.title %></h1>
+
+
+<h2>Comments</h2>
+<ul>
+    <% @photo.photo_comments.each do |comment| %>
+        <li><%= comment.body %></li>
+    <% end%>
+</ul>
+
+<% if @comment.errors.any? %>
+    <div>
+        <h2>
+            <%= pluralize(@comment.errors.count, "error") %> prohibited this comment from being saved:
+        </h2>
+        <ul>
+            <% @comment.errors.each do |error| %>
+                <li>
+                    <%= error.full_message %>
+                </li>
+            <% end %>
+        </ul>
+    </div>
+<% end %>
+
+<%= form_with model: [@photo, @comment] do |f| %>
+    <%= f.text_field :body %>
+    <%= f.submit %>
+<% end %>
+
+<p><%= link_to "Back to Photos", photos_path %></p>
