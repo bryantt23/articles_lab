@@ -17,6 +17,10 @@ Rails.application.routes.draw do
     resources :photo_comments, only: [:create]
   end
 
+  resources :events, only: [:show] do
+    resources :event_comments, only: [:create]
+  end
+
   # Defines the root path route ("/")
   root 'articles#index'
 end

@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  AddEventCommentToEvents: MyString
+  body: MyText
+  event: one
+
+two:
+  AddEventCommentToEvents: MyString
+  body: MyText
+  event: two
